@@ -48,14 +48,12 @@ app.use((err: any, _req: any, res: any, _next: any) => {
     return res
       .status(400)
       .json({ message: 'Validation failed', errors: err.issues });
-  res
-    .status(500)
-    .json({
-      message:
-        env.NODE_ENV === 'production'
-          ? 'Internal server error'
-          : err.message || 'Unexpected error',
-    });
+  res.status(500).json({
+    message:
+      env.NODE_ENV === 'production'
+        ? 'Internal server error'
+        : err.message || 'Unexpected error',
+  });
 });
 app.listen(env.PORT, () =>
   console.log(`CaterPro API listening on ${env.PORT}`),
