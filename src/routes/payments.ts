@@ -1,6 +1,7 @@
 import { Router } from 'express';
 // @ts-ignore SSLCommerz package ships JavaScript without TypeScript declarations
 import SSLCommerzPayment from 'sslcommerz-lts';
+
 import crypto from 'node:crypto';
 import {
   authenticate,
@@ -23,11 +24,9 @@ r.post(
     });
     if (!b) return res.status(404).json({ message: 'Booking not found' });
     if (b.status !== 'Completed')
-      return res
-        .status(409)
-        .json({
-          message: 'Payment is available only after service completion',
-        });
+      return res.status(409).json({
+        message: 'Payment is available only after service completion',
+      });
     if (b.paymentStatus === 'Paid')
       return res.status(409).json({ message: 'Booking already paid' });
     const existing = await Transaction.findOne({
